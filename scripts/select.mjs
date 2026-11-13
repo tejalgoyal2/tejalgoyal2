@@ -17,6 +17,10 @@ export function select({ repos, config, now = new Date() }) {
   const hasSomethingToSay = (r) => !!(cfg[r.name]?.blurb || r.description || r.homepage || r.topics.length);
 
   const byName = new Map(base.map((r) => [r.name, r]));
+  // a project with a live site and no public repo (pitwall) can still lead: it links to the site
+  for (const [name, o] of Object.entries(cfg)) {
+    if (o.siteOnly && o.live) byName.set(name, { name, url: o.live, homepage: o.live, description: '', language: '', topics: [], stars: 0 });
+  }
   const leads = (config.lead || []).map((n) => byName.get(n)).filter(Boolean);
   const missingLeads = (config.lead || []).filter((n) => !byName.has(n));
   const used = new Set(leads.map((r) => r.name));

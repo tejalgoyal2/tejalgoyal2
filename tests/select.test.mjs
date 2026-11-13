@@ -80,3 +80,9 @@ test('a future-dated commit can’t jump the queue: dates never run ahead of the
   // dates that are already in order are left alone
   assert.deepEqual(monotonic(['2026-11-04T00:00:00Z', '2026-11-03T00:00:00Z'], now), ['2026-11-04T00:00:00.000Z', '2026-11-03T00:00:00.000Z']);
 });
+
+test('a project with only a live site can lead, and links to it', () => {
+  const { leads, missingLeads } = select({ repos: [], config: { user: 'u', lead: ['p'], repos: { p: { siteOnly: true, live: 'https://p.example', blurb: 'P.' } } } });
+  assert.deepEqual(missingLeads, []);
+  assert.equal(describe(leads[0], { config: { user: 'u', repos: { p: { live: 'https://p.example' } } } }).href, 'https://p.example');
+});
