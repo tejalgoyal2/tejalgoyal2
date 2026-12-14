@@ -2,10 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
-import { heroSkyline, card, blurbLines, badge, BADGES, activity, stats, calendarFacts, ago, mix, langColor, social } from '../scripts/render.mjs';
+import { heroSkyline, activity, stats, calendarFacts, ago, mix, langColor, social } from '../scripts/render.mjs';
 
 const weeks = Array.from({ length: 53 }, (_, i) => ({ days: Array.from({ length: 7 }, (_, j) => ({ date: new Date(Date.UTC(2025, 10, 2 + i * 7 + j)).toISOString().slice(0, 10), count: (i * j) % 9 })) }));
-const repo = { name: 'x', owner: 'u', title: 'A <b>"risky"</b> & title', blurb: 'Short blurb for the card, with an apostrophe’s worth of type.', lang: 'Rust', stars: 3, forks: 1, pushed: '2026-11-01T00:00:00Z' };
 const commits = [
   { repo: 'a', msg: 'first thing', at: '2026-11-04T00:00:00Z', sha: 'abcdef1234' },
   { repo: 'b', msg: 'second thing, which is long enough that it has to be cut off somewhere along the way home', at: '2026-11-03T00:00:00Z', sha: '1234567890' },
@@ -15,10 +14,6 @@ const now = new Date('2026-11-05T12:00:00Z');
 
 const pieces = (theme) => ({
   heroSkyline: heroSkyline(theme, { weeks, total: 676 }),
-  card: card(theme, repo, now),
-  cardNoStars: card(theme, { ...repo, stars: 0 }, now),
-  badge: badge('LinkedIn', BADGES.LinkedIn),
-  badgeUnknown: badge('Whatever', { icon: 'nope' }),
   activity: activity(theme, commits, now),
   stats: stats(theme, { contributions: 676, commits: 630, prs: 14, repos: 27, streak: 9, busiest: { count: 31, label: 'Oct 20' }, languages: [['TypeScript', 500], ['Rust', 200], ['Python', 100], ['Go', 50], ['C', 40], ['Swift', 30], ['Lua', 20], ['Other', 10]] }, 640),
   statsBare: stats(theme, { contributions: 0, commits: 0, prs: 0, repos: 0, languages: [] }),
@@ -68,12 +63,6 @@ test('the streak and the busiest day come from the calendar', () => {
   assert.equal(f.streak, 4); // 1, 1, 1 at the end of one week runs on into the 4 that starts the next
   assert.deepEqual(f.busiest, { count: 4, label: 'Mar 1' });
   assert.deepEqual(calendarFacts([wk([0, 0])]), { streak: 0, busiest: null });
-});
-
-test('a badge is one coloured picture with white lettering, the same on light and dark', () => {
-  const svg = badge('Resume', BADGES.Resume);
-  assert.match(svg, new RegExp(`fill="${BADGES.Resume.color}"`));
-  assert.doesNotMatch(svg, /prefers-color-scheme/);
 });
 
 test('the share image is 1200 x 630, one picture, with no text elements', () => {

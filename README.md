@@ -1,27 +1,16 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="955 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="100%"></picture>
+I like taking something slow or confusing and working on it until it feels simple. These days that’s at BCI, where I build AI and data tools that people make real decisions with.
 
-I build AI agents that talk to real systems, data pipelines that hold up, and small things that are fun to use. I’m finishing an M.Eng. in Applied Data Science (December 2026). Off the clock: F1 every race weekend, speedcubing, and a serious banana bread.
-
-<p>
-<a href="https://tgoyal.me"><img alt="Portfolio" src="edition/link-portfolio.svg" height="32"></a>
-<a href="https://tejalgoyal2.github.io"><img alt="Blog" src="edition/link-blog.svg" height="32"></a>
-<a href="https://www.linkedin.com/in/tejalgoyal"><img alt="LinkedIn" src="edition/link-linkedin.svg" height="32"></a>
-<a href="https://tgoyal.me/resume.pdf"><img alt="Resume" src="edition/link-resume.svg" height="32"></a>
-</p>
+<a href="https://tgoyal.me">tgoyal.me</a> · <a href="https://tejalgoyal2.github.io">Blog</a> · <a href="https://www.linkedin.com/in/tejalgoyal">LinkedIn</a> · <a href="https://tgoyal.me/resume.pdf">Resume</a>
 
 ## Projects
 
-<p>
-<a href="https://github.com/tejalgoyal2/portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-portfolio-dark.svg"><img alt="tgoyal.me: My site, set like a newspaper. It reads like one right up until you touch it. (JavaScript). Opens the repository." src="edition/card-portfolio-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/Dime"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-dime-dark.svg"><img alt="dime: An expense tracker you text like a friend. It files everything and has opinions about your spending. (TypeScript). Opens the repository." src="edition/card-dime-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/type"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-type-dark.svg"><img alt="type: A blank page that exists to be typed on. No timer, no score, just how the keys feel. (TypeScript). Opens the repository." src="edition/card-type-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/bide"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-bide-dark.svg"><img alt="bide: Every bus on a live 3D map, plus a daily scoreboard of whether its arrival predictions were lying. (JavaScript). Opens the repository." src="edition/card-bide-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/iam-threat-mapper"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-iam-threat-mapper-dark.svg"><img alt="iam-threat-mapper: Five real breaches, taken apart one login at a time and drawn as the attacker’s playbook. (JavaScript). Opens the repository." src="edition/card-iam-threat-mapper-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/claubi"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-claubi-dark.svg"><img alt="claubi: A coding agent that doesn’t trust the code it writes, and asks before it acts. Rust, on your machine. (Rust). Opens the repository." src="edition/card-claubi-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/lockin"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-lockin-dark.svg"><img alt="lockin: A job-hunting intern that never asks for coffee. Scans job lists twice a day and files the best new roles. (Python). Opens the repository." src="edition/card-lockin-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/chainlog"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-chainlog-dark.svg"><img alt="chainlog: A Raft-replicated, tamper-evident append-only log in Go, tested by deterministic simulation and real-process fault injection (Go). Opens the repository." src="edition/card-chainlog-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/OnTop"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-ontop-dark.svg"><img alt="OnTop: A macOS menu bar utility that pins windows above everything. (Swift). Opens the repository." src="edition/card-ontop-light.svg" width="402"></picture></a>
-<a href="https://github.com/tejalgoyal2/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-wiki-dark.svg"><img alt="wiki: One deep lesson a day, wired into a growing wiki of software, data and ML. (TypeScript). Opens the repository." src="edition/card-wiki-light.svg" width="402"></picture></a>
-</p>
+- **<a href="https://pitwall.tgoyal.me">pitwall</a>**: Old Formula 1 races replayed lap by lap, with an AI race engineer on the radio. Take the same car and try to call it better.
+- **<a href="https://bide.tgoyal.me">bide</a>**: Every bus on a live 3D map, and a nightly check on whose arrival times are closer: the official ones or mine. (<a href="https://github.com/tejalgoyal2/bide">code</a>)
+- **<a href="https://github.com/tejalgoyal2/chainlog">chainlog</a>**: The part of a database that keeps its copies in agreement when machines crash, built from scratch in Go.
+- **<a href="https://dime.tgoyal.me">dime</a>**: An expense tracker you text like a friend. It files what you spent, then roasts you for it. (<a href="https://github.com/tejalgoyal2/Dime">code</a>)
 
-<div align="center"><sub>Updated December 21, 2026 · rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub></div>
+Also lately: <a href="https://github.com/tejalgoyal2/lockin">lockin</a>, <a href="https://github.com/tejalgoyal2/portfolio">portfolio</a>, <a href="https://github.com/tejalgoyal2/bide-aws">bide-aws</a>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="1017 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="360"></picture>
+
+<sub>1017 contributions in the last year · updated December 26, 2026, rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub>
