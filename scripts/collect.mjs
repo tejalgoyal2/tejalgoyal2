@@ -163,8 +163,8 @@ export async function collect(config, { token, publicOnly = true, log = () => {}
         signal: AbortSignal.timeout(10_000),
       });
       if (!res.ok || !(res.headers.get('content-type') || '').includes('json')) throw new Error(`not served yet (${res.status})`);
-      const list = JSON.parse((await res.json()).result.content[0].text);
-      return Object.fromEntries(list.map((p) => [p.name.toLowerCase(), p]));
+      const said = JSON.parse((await res.json()).result.content[0].text);
+      return Object.fromEntries((said.projects || said).map((p) => [p.name.toLowerCase(), { summary: p.what, description: p.what, ...p }]));
     },
     {},
   );
