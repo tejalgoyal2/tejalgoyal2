@@ -11,6 +11,6 @@ I like taking something slow or confusing and working on it until it feels simpl
 
 Also lately: <a href="https://github.com/tejalgoyal2/portfolio">portfolio</a>, <a href="https://github.com/tejalgoyal2/lockin">lockin</a>, <a href="https://github.com/tejalgoyal2/bide-aws">bide-aws</a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="1038 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="360"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="1040 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="360"></picture>
 
-<sub>1038 contributions in the last year · updated December 26, 2026, rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub>
+<sub>1040 contributions in the last year · updated December 26, 2026, rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub>
