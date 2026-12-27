@@ -5,9 +5,9 @@
   "site": "https://tgoyal.me",
   "feed": "https://tejalgoyal2.github.io/feed.xml",
   "tagline": "Software engineer. I build AI agents, data pipelines, and things that are fun to use.",
-  "about": "I like taking something slow or confusing and working on it until it feels simple. These days that’s at BCI, where I build AI and data tools that people make real decisions with.",
+  "about": "I build AI agents that talk to real systems, data pipelines that hold up, and small things that are fun to use. I’m finishing an M.Eng. in Applied Data Science (December 2026). Off the clock: F1 every race weekend, speedcubing, and a serious banana bread.",
   "links": {
-    "tgoyal.me": "https://tgoyal.me",
+    "Portfolio": "https://tgoyal.me",
     "Blog": "https://tejalgoyal2.github.io",
     "LinkedIn": "https://www.linkedin.com/in/tejalgoyal",
     "Resume": "https://tgoyal.me/resume.pdf"
@@ -17,12 +17,14 @@
     "stats": false
   },
   "freshDays": 45,
-  "freshMax": 3,
+  "freshMax": 4,
   "lead": [
-    "pitwall",
+    "portfolio",
+    "Dime",
+    "type",
     "bide",
-    "chainlog",
-    "Dime"
+    "iam-threat-mapper",
+    "claubi"
   ],
   "hide": [
     "tejalgoyal2.github.io",
@@ -32,22 +34,15 @@
     "occlusion_object_detection"
   ],
   "repos": {
-    "pitwall": {
-      "siteOnly": true,
-      "live": "https://pitwall.tgoyal.me",
-      "blurb": "Old Formula 1 races replayed lap by lap, with an AI race engineer on the radio. Take the same car and try to call it better."
-    },
-    "chainlog": {
-      "blurb": "The part of a database that keeps its copies in agreement when machines crash, built from scratch in Go."
-    },
     "portfolio": {
+      "title": "tgoyal.me",
       "live": "https://tgoyal.me",
       "blurb": "My site, set like a newspaper. It reads like one right up until you touch it."
     },
     "Dime": {
       "title": "dime",
       "live": "https://dime.tgoyal.me",
-      "blurb": "An expense tracker you text like a friend. It files what you spent, then roasts you for it."
+      "blurb": "An expense tracker you text like a friend. It files everything and has opinions about your spending."
     },
     "type": {
       "live": "https://type.tgoyal.me",
@@ -55,7 +50,7 @@
     },
     "bide": {
       "live": "https://bide.tgoyal.me",
-      "blurb": "Every bus on a live 3D map, and a nightly check on whose arrival times are closer: the official ones or mine."
+      "blurb": "Every bus on a live 3D map, plus a daily scoreboard of whether its arrival predictions were lying."
     },
     "iam-threat-mapper": {
       "title": "iam-threat-mapper",

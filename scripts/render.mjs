@@ -2,6 +2,8 @@
 // are each designed on their own, not one flipped into the other), GitHub's typefaces, and the
 // contribution greens. What's new is made out of the data:
 //   skyline   the last year's contributions as an isometric skyline
+//   card      a repo card with no picture: the name and what it is, set large, in a bordered box
+//   badge     a small coloured link badge, the kind a README has
 //   activity  your latest commits as a git graph, one lane per repo (off unless switched on)
 //   stats     the year in numbers and a language bar (off unless switched on)
 // Every word is an outline (scripts/type.mjs). Nothing moves: it's a page people read, not a show.
@@ -72,6 +74,14 @@ function pill(t, text, x, y, { color, bg = 'none', border = color, dot = false, 
   };
 }
 
+const star = (cx, cy, r, fill) => {
+  const p = Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rad = i % 2 ? r * 0.42 : r;
+    return `${r1(cx + Math.cos(a) * rad)},${r1(cy + Math.sin(a) * rad)}`;
+  });
+  return `<polygon points="${p.join(' ')}" fill="${fill}"/>`;
+};
+
 // ─── the year as a skyline ───────────────────────────────────────────────────
 
 /** The contribution calendar as an isometric bar chart, in GitHub's greens. Still: one flat shape per day. */
@@ -97,11 +107,60 @@ export function skyline(t, weeks, cx, top, s = 10, H = 84) {
     .join('');
 }
 
-/** The year on its own, cut close: the number and the date are written under it in the README, not drawn. */
+/**
+ * The year as one wide picture: the number on the left, the skyline on the right.
+ * No frame, so it sits on the page the way GitHub's own contribution graph does.
+ */
 export function heroSkyline(theme, data) {
   const t = THEMES[theme];
-  const W = 490, H = 372;
-  return svg(W, H, { title: 'Contributions', desc: `${data.total} contributions in the last year, drawn as an isometric skyline: taller, darker towers are busier days.` }, skyline(t, data.weeks, W / 2, 0, 9.4, 82));
+  const W = 860, H = 372;
+  const out = [];
+  const total = data.total.toLocaleString('en-US');
+  out.push(T('bold', total, 4, 70, 72, t.fg));
+  out.push(T('text', 'contributions in the last year', 6, 106, 22, t.muted));
+  // the legend GitHub puts under its own contribution graph
+  out.push(T('mono', 'Less', 6, H - 12, 15, t.muted));
+  let x = 6 + measure('mono', 'Less', 15) + 10;
+  for (const c of t.contrib) {
+    out.push(`<rect x="${x}" y="${H - 26}" width="15" height="15" rx="3" fill="${c}"/>`);
+    x += 21;
+  }
+  out.push(T('mono', 'More', x + 4, H - 12, 15, t.muted));
+  out.push(skyline(t, data.weeks, 556, 0, 9.4, 82));
+  return svg(W, H, { title: 'Contributions', desc: `${data.total} contributions in the last year, drawn as an isometric skyline: taller, darker towers are busier days.` }, out.join(''));
+}
+
+const CARD_TEXT = { size: 28, lead: 38, width: 728 };
+/** How many lines a project's one-liner takes on its card (at most 3): the cards in a row all use the longest. */
+export const blurbLines = (blurb) => block('text', blurb, 0, 0, CARD_TEXT.size, CARD_TEXT.width, { lead: CARD_TEXT.lead, maxLines: 3 }).lines;
+
+/**
+ * A repo card with no picture: a bordered box where the words are the card. The name in link blue, what it
+ * is in big full-colour type, and a quiet footer.
+ * @param lines how many lines of one-liner to leave room for (see blurbLines)
+ */
+export function card(theme, repo, now = new Date(), lines = 2) {
+  const t = THEMES[theme];
+  const W = 800, P = 36;
+  const ty = 66, by = ty + 56, fy = by + (Math.max(1, lines) - 1) * CARD_TEXT.lead + 62, H = fy + 34;
+  const out = [];
+  out.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="18" fill="${t.canvas}" stroke="${t.border}" stroke-width="2"/>`);
+  out.push(`<rect x="${P}" y="${ty - 25}" width="22" height="29" rx="3" fill="none" stroke="${t.muted}" stroke-width="2.5"/><rect x="${P + 4}" y="${ty - 8}" width="14" height="2.5" fill="${t.muted}"/>`);
+  out.push(T('semibold', repo.title, P + 38, ty, Math.min(36, fitSize('semibold', repo.title, W - 2 * P - 38)), t.accent));
+  out.push(path(block('text', repo.blurb, P, by, CARD_TEXT.size, CARD_TEXT.width, { lead: CARD_TEXT.lead, maxLines: 3 }).d, t.fg));
+  let fx = P;
+  if (repo.lang) {
+    out.push(`<circle cx="${fx + 8}" cy="${fy - 7}" r="8" fill="${langColor(repo.lang)}"/>`);
+    const l = line('text', repo.lang, fx + 26, fy, 20);
+    out.push(path(l.d, t.muted));
+    fx += 26 + l.width + 26;
+  }
+  if (repo.stars > 0) {
+    out.push(star(fx + 9, fy - 7, 10, t.muted));
+    out.push(T('text', String(repo.stars), fx + 28, fy, 20, t.muted));
+  }
+  out.push(T('text', `Updated ${ago(repo.pushed, now)}`, W - P, fy, 20, t.muted, { anchor: 'end' }));
+  return svg(W + 20, H + 20, { title: repo.title, desc: `${repo.title}: ${repo.blurb}` }, `<g transform="translate(10 10)">${out.join('')}</g>`);
 }
 
 // ─── recent commits as a git graph ───────────────────────────────────────────
@@ -208,6 +267,37 @@ export function calendarFacts(weeks) {
     if (d.count > 0 && (!busiest || d.count > busiest.count)) busiest = d;
   }
   return { streak: best, busiest: busiest ? { count: busiest.count, label: new Date(busiest.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) } : null };
+}
+
+// ─── link badges ─────────────────────────────────────────────────────────────
+
+// 24 x 24 icons, drawn in white: [paths as outlines, paths filled]
+const ICONS = {
+  globe: ['<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>', ''],
+  pencil: ['<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>', ''],
+  doc: ['<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>', ''],
+  linkedin: ['', '<path fill-rule="evenodd" d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3zM7 10v7h2.2v-7H7zm1.1-3.4a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM11 10v7h2.2v-3.8c0-1 .6-1.6 1.4-1.6.8 0 1.2.5 1.2 1.5V17H18v-4.2c0-2-1-3-2.6-3-.9 0-1.7.4-2.2 1.1V10H11z"/>'],
+};
+// what each link looks like: its icon and its colour (from GitHub's own palette)
+export const BADGES = {
+  Portfolio: { icon: 'globe', color: '#8250df' },
+  Blog: { icon: 'pencil', color: '#bc4c00' },
+  LinkedIn: { icon: 'linkedin', color: '#0a66c2' },
+  Resume: { icon: 'doc', color: '#1a7f37' },
+};
+
+/**
+ * A badge, the kind every README has: a coloured label with an icon. One picture serves light and
+ * dark, because white on these colours reads on both. 32px tall on the page; the width follows the label.
+ */
+export function badge(label, { icon = 'globe', color = '#57606a' } = {}) {
+  const size = 15, tw = measure('semibold', label, size), W = Math.round(12 + 18 + 8 + tw + 16), H = 32;
+  const [stroke, fill] = ICONS[icon] || ICONS.globe;
+  const body =
+    `<rect width="${W}" height="${H}" rx="6" fill="${color}"/>` +
+    `<g transform="translate(12 7) scale(.75)" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${stroke}<g fill="#fff" stroke="none">${fill}</g></g>` +
+    T('semibold', label, 38, H / 2 + size * 0.35, size, '#ffffff');
+  return svg(W, H, { title: label, desc: label }, body);
 }
 
 // ─── the picture for a shared link ───────────────────────────────────────────
