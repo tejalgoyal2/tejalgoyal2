@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="1075 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="edition/hero-skyline-dark.svg"><img alt="1095 contributions in the last year, as a skyline of towers: taller means a busier day." src="edition/hero-skyline-light.svg" width="100%"></picture>
 
 I build AI agents that talk to real systems, data pipelines that hold up, and small things that are fun to use. I’m finishing an M.Eng. in Applied Data Science (December 2026). Off the clock: F1 every race weekend, speedcubing, and a serious banana bread.
 
@@ -24,4 +24,4 @@ I build AI agents that talk to real systems, data pipelines that hold up, and sm
 <a href="https://github.com/tejalgoyal2/semgrep-try"><picture><source media="(prefers-color-scheme: dark)" srcset="edition/card-semgrep-try-dark.svg"><img alt="semgrep-try: One security stage for GitHub Actions and Azure DevOps: code, dependencies and secrets, with a gate that only blocks what’s new. (Python). Opens the repository." src="edition/card-semgrep-try-light.svg" width="402"></picture></a>
 </p>
 
-<div align="center"><sub>Updated December 27, 2026 · rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub></div>
+<div align="center"><sub>Updated December 28, 2026 · rebuilt every Monday · <a href="https://github.com/tejalgoyal2/tejalgoyal2/blob/main/docs/how-it-works.md">how it works</a></sub></div>
